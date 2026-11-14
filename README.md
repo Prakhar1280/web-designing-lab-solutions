@@ -22,6 +22,7 @@ The repository features clean semantic markup, custom dark-themed UI components,
 | **05** | **Real-Time Weather Insights Dashboard** | Async/Await, Fetch API, Open-Meteo | [View Demo](https://prakhar1280.github.io/web-designing-lab-solutions/week5-weather-app/) |
 | **06** | **Responsive Tech Blog** | Bootstrap 5, CSS3 Media Queries | [View Demo](https://prakhar1280.github.io/web-designing-lab-solutions/week6-bootstrap-blog/) |
 | **07** | **Interactive React Notes Application** | React.js, Vite, Hooks, Node/npm | [View Demo](https://prakhar1280.github.io/web-designing-lab-solutions/week7-notes-app/) |
+| **08** | **Book Collection RESTful API** | Node.js, Express.js, REST CRUD | [API Docs](https://prakhar1280.github.io/web-designing-lab-solutions/week8-books-api/) · [Code](https://github.com/Prakhar1280/web-designing-lab-solutions/tree/main/week8-books-api) |
 
 ---
 
@@ -53,7 +54,13 @@ web-designing-lab-solutions/
 ├── week6-bootstrap-blog/
 │   ├── index.html
 │   └── styles.css
-└── week7-notes-app/
-    ├── src/
+├── week7-notes-app/
+│    ├── src/
+│   ├── package.json
+│    └── vite.config.js
+└── week8-books-api/
+    ├── index.html
+    ├── server.js
     ├── package.json
-    └── vite.config.js
+    ├── package-lock.json
+    └── .gitignore

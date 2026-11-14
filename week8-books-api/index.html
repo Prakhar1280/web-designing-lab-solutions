@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 8 | Book Collection RESTful API</title>
+    <link rel="icon" type="image/png" href="../icons8-favicon-50.png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #080b14 100%);
+            color: #f8fafc;
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        h1 {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+        .subtitle { color: #94a3b8; margin-bottom: 2rem; }
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .endpoint {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .endpoint:last-child { border-bottom: none; }
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            min-width: 60px;
+            text-align: center;
+        }
+        .get { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .post { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+        .put { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .delete { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        code { color: #e2e8f0; font-family: Consolas, monospace; }
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Book Collection RESTful API</h1>
+        <p class="subtitle">Experiment 8 — Node.js & Express.js CRUD Backend Architecture</p>
+
+        <div class="card">
+            <h3>REST API Endpoints</h3>
+            <div class="endpoint"><span class="badge get">GET</span> <code>/api/books</code> — Retrieve all books in the collection</div>
+            <div class="endpoint"><span class="badge get">GET</span> <code>/api/books/:id</code> — Retrieve a specific book by ID</div>
+            <div class="endpoint"><span class="badge post">POST</span> <code>/api/books</code> — Add a new book (JSON body: title, author, year)</div>
+            <div class="endpoint"><span class="badge put">PUT</span> <code>/api/books/:id</code> — Update an existing book by ID</div>
+            <div class="endpoint"><span class="badge delete">DELETE</span> <code>/api/books/:id</code> — Remove a book from the collection</div>
+        </div>
+
+        <div class="card">
+            <h3>Local Server Execution</h3>
+            <p>Node.js servers run locally rather than on static hosts. Clone the repository and start the Express server:</p>
+            <pre><code>cd week8-books-api
+npm install
+node server.js</code></pre>
+            <a class="btn" href="https://github.com/Prakhar1280/web-designing-lab-solutions/tree/main/week8-books-api" target="_blank">View server.js Source Code on GitHub</a>
+        </div>
+    </div>
+</body>
+</html>
