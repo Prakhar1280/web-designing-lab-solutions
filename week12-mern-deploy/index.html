@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 12 | MERN Snippet Manager Deployment</title>
+    <link rel="icon" type="image/png" href="../icons8-favicon-50.png">
+    <style>
+        :root {
+            --bg: #0c0714;
+            --card: #150e24;
+            --border: #2e204d;
+            --text: #f3effa;
+            --muted: #a699c2;
+            --accent: #a855f7;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.18), transparent 45%), var(--bg);
+            color: var(--text);
+            padding: 2rem 1.25rem;
+        }
+        .wrap { max-width: 920px; margin: 0 auto; }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #d8b4fe;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+        }
+        h1 { margin: 0.75rem 0 0.35rem; }
+        .muted { color: var(--muted); }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem;
+            margin-top: 1.25rem;
+        }
+        pre {
+            background: #090510;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.85rem;
+            color: #d8b4fe;
+            overflow-x: auto;
+        }
+        a.btn {
+            display: inline-block;
+            margin-top: 0.5rem;
+            background: linear-gradient(135deg, #9333ea, #c084fc);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <span class="badge">EXPERIMENT 12 · FULL-STACK MERN DEPLOYMENT</span>
+        <h1>VioletVault <span style="color: var(--accent);">Snippet Manager</span></h1>
+        <p class="muted">Full-stack MongoDB, Express, React (Vite), and Node.js application packaged for cloud deployment (AWS / Heroku / Render).</p>
+
+        <section class="card">
+            <h2>Architecture</h2>
+            <ul>
+                <li><strong><code>client/</code></strong> — React 19 + Vite frontend with dark purple-tinted UI, language filters, search, CRUD, and copy-to-clipboard.</li>
+                <li><strong><code>server/</code></strong> — Express 5 + Mongoose REST API (<code>/api/snippets</code>) that also serves <code>client/dist/</code> in production.</li>
+                <li><strong><code>Procfile</code></strong> — Cloud start entrypoint (<code>web: node server/server.js</code>).</li>
+            </ul>
+            <pre>npm run install-all
+npm run build
+npm start</pre>
+            <a class="btn" href="https://github.com/Prakhar1280/web-designing-lab-solutions/tree/main/week12-mern-deploy" target="_blank" rel="noopener">View Full MERN Source on GitHub →</a>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "week11-web-optimization",
+  "version": "1.0.0",
+  "description": "Experiment 11: Web Optimization with Minification, Service Worker Caching, and Lazy Loading",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "terser": "^5.39.0"
+  }
+}

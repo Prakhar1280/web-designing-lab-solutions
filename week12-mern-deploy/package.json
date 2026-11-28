@@ -1,0 +1,10 @@
+{
+  "name": "week12-mern-deploy",
+  "version": "1.0.0",
+  "description": "Experiment 12: Full-Stack MERN Snippet Manager for Cloud Deployment",
+  "scripts": {
+    "install-all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "start": "node server/server.js"
+  }
+}
