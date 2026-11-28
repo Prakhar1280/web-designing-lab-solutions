@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 9 | JWT Authentication Portal</title>
+    <link rel="icon" type="image/png" href="../icons8-favicon-50.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div>
+                <span class="badge">EXPERIMENT 09 · NODE + EXPRESS + MONGODB + JWT</span>
+                <h1>VelvetAuth <span class="accent">Portal</span></h1>
+                <p class="subtitle">Secure registration, bcrypt hashing, and stateless JWT session verification.</p>
+            </div>
+            <div class="status-pill" id="serverStatus">
+                <span class="dot"></span>
+                <span id="storageLabel">Checking API...</span>
+            </div>
+        </header>
+
+        <section class="grid">
+            <!-- Auth Card -->
+            <article class="card" id="authCard">
+                <div class="tabs" role="tablist">
+                    <button class="tab active" data-tab="login" type="button">Sign In</button>
+                    <button class="tab" data-tab="register" type="button">Create Account</button>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <label>
+                        Email Address
+                        <input type="email" id="loginEmail" placeholder="prakhar@example.com" required>
+                    </label>
+                    <label>
+                        Password
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </label>
+                    <button type="submit" class="btn-primary">Sign In & Issue JWT</button>
+                </form>
+
+                <form id="registerForm" class="auth-form hidden">
+                    <label>
+                        Username
+                        <input type="text" id="regUsername" placeholder="Prakhar" minlength="2" required>
+                    </label>
+                    <label>
+                        Email Address
+                        <input type="email" id="regEmail" placeholder="prakhar@example.com" required>
+                    </label>
+                    <label>
+                        Password (min 6 characters)
+                        <input type="password" id="regPassword" placeholder="Create a password" minlength="6" required>
+                    </label>
+                    <button type="submit" class="btn-primary">Register & Issue JWT</button>
+                </form>
+
+                <p class="feedback" id="feedback" aria-live="polite"></p>
+            </article>
+
+            <!-- Protected Session & Token Inspector -->
+            <article class="card inspector">
+                <div class="inspector-head">
+                    <h2>Protected Session</h2>
+                    <button id="logoutBtn" class="btn-danger hidden" type="button">Logout & Revoke</button>
+                </div>
+
+                <div id="guestState" class="empty-state">
+                    <p>No active JWT found in <code>localStorage</code>.</p>
+                    <p class="muted">Sign in or register to unlock <code>GET /api/auth/me</code> and inspect your signed token.</p>
+                </div>
+
+                <div id="sessionState" class="hidden">
+                    <div class="user-box">
+                        <div>
+                            <span class="label">Authenticated User</span>
+                            <strong id="sessionUser">—</strong>
+                            <span class="muted" id="sessionEmail">—</span>
+                        </div>
+                        <button id="verifyBtn" class="btn-secondary" type="button">Verify /api/auth/me</button>
+                    </div>
+
+                    <div class="token-block">
+                        <span class="label">Stored JWT (localStorage)</span>
+                        <pre id="rawToken"></pre>
+                    </div>
+
+                    <div class="token-block">
+                        <span class="label">Decoded JWT Payload</span>
+                        <pre id="decodedPayload"></pre>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 10 | Static (Netlify) & Dynamic (Cloud) Deployment</title>
+    <link rel="icon" type="image/png" href="../icons8-favicon-50.png">
+    <style>
+        :root {
+            --bg: #0b0812;
+            --card: #151022;
+            --border: #2c2147;
+            --text: #f4f1fa;
+            --muted: #a89bc4;
+            --accent: #a855f7;
+            --teal: #2dd4bf;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 45%), var(--bg);
+            color: var(--text);
+            padding: 2rem 1.25rem;
+        }
+        .wrap { max-width: 960px; margin: 0 auto; }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #d8b4fe;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+        }
+        h1 { margin: 0.75rem 0 0.35rem; font-size: 2rem; }
+        .muted { color: var(--muted); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem;
+        }
+        .card h2 { margin-top: 0; font-size: 1.2rem; }
+        .tag {
+            font-size: 0.75rem;
+            color: var(--teal);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .btn-primary { background: linear-gradient(135deg, #9333ea, #c084fc); color: #fff; }
+        .btn-outline { background: #1e1633; color: #e9d5ff; border: 1px solid var(--border); }
+        pre {
+            background: #09060f;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 0.8rem;
+            color: #d8b4fe;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <span class="badge">EXPERIMENT 10 · NETLIFY STATIC + CLOUD DYNAMIC DEPLOYMENT</span>
+        <h1>Cloud Deployment <span style="color: var(--accent);">Showcase</span></h1>
+        <p class="muted">Split architecture: a static branching story game packaged for Netlify, paired with a dynamic Node.js + Express telemetry API packaged for Heroku / AWS / Render.</p>
+
+        <section class="grid">
+            <article class="card">
+                <span class="tag">Static Site · Netlify</span>
+                <h2>Velvet Corridor (Story Game)</h2>
+                <p class="muted">A lightweight conversation-based branching story game with reactive characters, typewriter dialogue, attitude tracking, and 3 endings.</p>
+                <pre>netlify.toml -> publish = "static-game"</pre>
+                <a class="btn btn-primary" href="./static-game/index.html">Launch Story Game →</a>
+            </article>
+
+            <article class="card">
+                <span class="tag">Dynamic Backend · Heroku / AWS / Render</span>
+                <h2>Story Endings Telemetry API</h2>
+                <p class="muted">Express.js server with <code>Procfile</code> and environment config that records player endings across sessions.</p>
+                <pre>cd dynamic-api && npm install && npm start</pre>
+                <button class="btn btn-outline" id="pingApi" type="button">Test Local Dynamic API</button>
+                <pre id="apiOutput" style="margin-top: 0.75rem;">Click above to ping http://localhost:5001/api/endings</pre>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('pingApi').addEventListener('click', async () => {
+            const out = document.getElementById('apiOutput');
+            try {
+                const res = await fetch('http://localhost:5001/api/endings');
+                const data = await res.json();
+                out.textContent = JSON.stringify(data, null, 2);
+            } catch {
+                out.textContent = 'Dynamic API not running locally. Start with: cd dynamic-api && npm start';
+            }
+        });
+    </script>
+</body>
+</html>

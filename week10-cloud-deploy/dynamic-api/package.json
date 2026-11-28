@@ -1,0 +1,14 @@
+{
+  "name": "week10-dynamic-api",
+  "version": "1.0.0",
+  "description": "Experiment 10: Dynamic Express API for Cloud Deployment (Heroku / AWS / Render)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

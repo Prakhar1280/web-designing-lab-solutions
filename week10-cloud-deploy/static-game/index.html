@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Corridor | Branching Story Game</title>
+    <link rel="icon" type="image/png" href="../../icons8-favicon-50.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="stage">
+        <header class="hud">
+            <div class="hud-left">
+                <span class="pill">VELVET CORRIDOR</span>
+                <span class="pill subtle" id="attitudePill">ATTITUDE: NEUTRAL (0)</span>
+            </div>
+            <button id="restartBtn" class="btn-ghost" type="button">Restart</button>
+        </header>
+
+        <!-- Simple SVG Character Stage -->
+        <section class="characters" aria-label="Character stage">
+            <div class="char-card">
+                <svg viewBox="0 0 120 120" class="avatar" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" fill="#1f1636" stroke="#7c3aed" stroke-width="3"/>
+                    <circle cx="60" cy="48" r="20" fill="#d8b4fe"/>
+                    <path d="M28 102 C28 78, 92 78, 92 102" fill="#8b5cf6"/>
+                </svg>
+                <span class="char-name">YOU (Traveler)</span>
+            </div>
+
+            <div class="char-card" id="nyxCard">
+                <svg viewBox="0 0 120 120" class="avatar" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" fill="#23122d" stroke="#c084fc" stroke-width="3"/>
+                    <circle cx="60" cy="48" r="20" fill="#f3e8ff"/>
+                    <circle cx="52" cy="46" r="3" fill="#2e1065"/>
+                    <circle cx="68" cy="46" r="3" fill="#2e1065"/>
+                    <path id="nyxMouth" d="M52 56 Q60 56 68 56" stroke="#2e1065" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M26 102 C30 76, 90 76, 94 102" fill="#a855f7"/>
+                </svg>
+                <span class="char-name">NYX · <em id="nyxMood">curious</em></span>
+            </div>
+        </section>
+
+        <!-- Dialogue Box -->
+        <section class="dialogue-box">
+            <div class="speaker" id="speakerName">NYX</div>
+            <p class="dialogue-text" id="dialogueText"></p>
+            <div class="choices" id="choicesBox"></div>
+            <div class="ending-banner hidden" id="endingBanner">
+                <h2 id="endingTitle"></h2>
+                <p id="endingDesc"></p>
+                <p class="telemetry-note" id="telemetryNote"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
