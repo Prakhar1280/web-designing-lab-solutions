@@ -49,12 +49,6 @@ const STORY = {
     }
 };
 
-const MOOD_PATHS = {
-    curious: 'M52 56 Q60 56 68 56',
-    pleased: 'M50 54 Q60 63 70 54',
-    suspicious: 'M50 58 Q60 52 70 58'
-};
-
 let attitude = 0;
 let typeTimer = null;
 
@@ -63,7 +57,7 @@ const speakerName = document.getElementById('speakerName');
 const choicesBox = document.getElementById('choicesBox');
 const attitudePill = document.getElementById('attitudePill');
 const nyxMood = document.getElementById('nyxMood');
-const nyxMouth = document.getElementById('nyxMouth');
+const nyxCard = document.getElementById('nyxCard');
 const endingBanner = document.getElementById('endingBanner');
 
 function getStanceLabel() {
@@ -75,7 +69,7 @@ function getStanceLabel() {
 function updateHud(mood) {
     attitudePill.textContent = `ATTITUDE: ${getStanceLabel()} (${attitude >= 0 ? '+' : ''}${attitude})`;
     nyxMood.textContent = mood;
-    nyxMouth.setAttribute('d', MOOD_PATHS[mood] || MOOD_PATHS.curious);
+    nyxCard.dataset.mood = mood;
 }
 
 function typewrite(text, onDone) {

@@ -84,9 +84,28 @@ body {
     gap: 0.5rem;
 }
 
-.avatar {
+.avatar-img {
     width: 96px;
     height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #7c3aed;
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nyx-img {
+    border-color: #c084fc;
+}
+
+#nyxCard[data-mood="pleased"] .nyx-img {
+    border-color: #34d399;
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+}
+
+#nyxCard[data-mood="suspicious"] .nyx-img {
+    border-color: #f43f5e;
+    box-shadow: 0 0 18px rgba(244, 63, 94, 0.35);
 }
 
 .char-name {
